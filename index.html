@@ -15,9 +15,10 @@
     <h1>순간포착</h1>
     <p>사진 동아리</p>
     <p>모집 인원 10명</p>
-    <a href="#" target="_blank" rel="noopener">지원하기</a>
-    <p id="dday"><!-- D-day는 2단계(기능)에서 JS가 채웁니다 --></p>
-    <p>2026.12.30(수) 23:59 마감</p>
+    <a class="apply" href="#" target="_blank" rel="noopener">지원하기</a>
+    <p class="closed-note" hidden>마감되었어요</p>
+    <p id="dday"></p>
+    <p class="deadline-text"></p>
   </header>
 
   <main>
@@ -64,12 +65,61 @@
 
   <!-- 6. 맨 아래 -->
   <footer>
-    <a href="#" target="_blank" rel="noopener">지원하기</a>
-    <p>2026.12.30(수) 23:59 마감</p>
+    <a class="apply" href="#" target="_blank" rel="noopener">지원하기</a>
+    <p class="closed-note" hidden>마감되었어요</p>
+    <p class="deadline-text"></p>
   </footer>
 
   <script>
-    // 2단계(기능)에서 채웁니다
+    // ===== 학기마다 여기만 고치세요 =====
+    var FORM_URL = '#';                              // 구글폼 주소 (실제 주소로 교체)
+    var DEADLINE = new Date(2026, 11, 30, 23, 59, 59); // 마감: 2026-12-30 23:59 (월은 0부터라 12월 = 11)
+    // ====================================
+
+    var DAY_MS = 24 * 60 * 60 * 1000;
+    var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    // 마감 안내 글: 2026.12.30(수) 23:59 마감
+    function deadlineText() {
+      return DEADLINE.getFullYear() + '.' + pad(DEADLINE.getMonth() + 1) + '.' + pad(DEADLINE.getDate()) +
+        '(' + WEEKDAYS[DEADLINE.getDay()] + ') ' + pad(DEADLINE.getHours()) + ':' + pad(DEADLINE.getMinutes()) + ' 마감';
+    }
+
+    // 지금 시각 기준 상태: { closed: true/false, label: 'D-7' | 'D-Day' | '모집 마감' }
+    function getStatus(now) {
+      if (now > DEADLINE) return { closed: true, label: '모집 마감' };
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var last = new Date(DEADLINE.getFullYear(), DEADLINE.getMonth(), DEADLINE.getDate());
+      var days = Math.round((last - today) / DAY_MS);
+      return { closed: false, label: days === 0 ? 'D-Day' : 'D-' + days };
+    }
+
+    function render(now) {
+      var status = getStatus(now);
+      document.getElementById('dday').textContent = status.label;
+
+      document.querySelectorAll('.deadline-text').forEach(function (el) {
+        el.textContent = deadlineText();
+      });
+
+      document.querySelectorAll('.apply').forEach(function (btn) {
+        if (status.closed) {
+          btn.removeAttribute('href');
+          btn.setAttribute('aria-disabled', 'true');
+        } else {
+          btn.setAttribute('href', FORM_URL);
+          btn.removeAttribute('aria-disabled');
+        }
+      });
+
+      document.querySelectorAll('.closed-note').forEach(function (el) {
+        el.hidden = !status.closed;
+      });
+    }
+
+    render(new Date());
   </script>
 </body>
 </html>
