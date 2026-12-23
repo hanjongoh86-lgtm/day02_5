@@ -5,16 +5,174 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>순간포착 신입 부원 모집</title>
   <style>
-    /* 3단계(디자인)에서 채웁니다 */
+    /* ===== 색상: 여기서 한 번에 바꿀 수 있어요 ===== */
+    :root {
+      --bg: #0d0d0d;          /* 전시장 같은 검정 배경 */
+      --bg-soft: #161616;     /* 영역 구분용 살짝 밝은 검정 */
+      --text: #f0f0f0;        /* 밝은 글자 */
+      --text-sub: #b3b3b3;    /* 보조 글자 */
+      --accent: #ffb703;      /* 포인트 색 (지원 버튼, D-day) */
+      --accent-text: #1a1200; /* 포인트 색 위의 글자 */
+      --photo: #4a4a4a;       /* 사진 자리 회색 */
+      --photo-text: #d4d4d4;
+      --line: #2a2a2a;
+      --gap-section: clamp(88px, 16vw, 160px); /* 영역 사이 여백 */
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ----- 맨 위 ----- */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 13vw, 96px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+    .hero .sub {
+      margin-top: 12px;
+      color: var(--text-sub);
+      font-size: 18px;
+      letter-spacing: 0.3em;
+    }
+    .hero .recruit {
+      margin-top: 8px;
+      color: var(--text-sub);
+    }
+    .hero .apply { margin-top: 36px; }
+
+    .apply {
+      display: inline-block;
+      min-width: 240px;
+      padding: 18px 40px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .apply:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .apply:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+
+    /* 마감 후: 눌리지 않는 느낌 */
+    .apply[aria-disabled="true"] {
+      background: #3a3a3a;
+      color: #9a9a9a;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+    .closed-note { margin-top: 12px; color: var(--text-sub); }
+
+    #dday {
+      margin-top: 24px;
+      color: var(--accent);
+      font-size: clamp(36px, 10vw, 56px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+    }
+    .deadline-text { margin-top: 4px; color: var(--text-sub); font-size: 16px; }
+
+    /* ----- 본문 영역 ----- */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    main section { padding-top: var(--gap-section); }
+    main section:last-child { padding-bottom: var(--gap-section); }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    ul { list-style: none; padding: 0; }
+    li { font-size: clamp(20px, 4.6vw, 28px); line-height: 1.6; padding: 10px 0; }
+
+    /* ----- 활동 사진: 액자처럼 ----- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .photo {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--photo);
+      color: var(--photo-text);
+      font-size: 16px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ----- 선배 후기 ----- */
+    .quote { padding: 8px 0 0; }
+    .quote p {
+      font-size: clamp(22px, 5.4vw, 34px);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .quote footer {
+      margin-top: 24px;
+      color: var(--text-sub);
+      font-size: 16px;
+    }
+    .quote footer::before { content: "— "; }
+
+    /* ----- 맨 아래 ----- */
+    body > footer {
+      background: var(--bg-soft);
+      text-align: center;
+      padding: 96px 24px;
+    }
+    body > footer .deadline-text { margin-top: 16px; }
+
+    /* ----- 태블릿·PC ----- */
+    @media (min-width: 720px) {
+      body { font-size: 18px; }
+      .gallery { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    }
   </style>
 </head>
 <body>
 
   <!-- 1. 맨 위 -->
-  <header>
+  <header class="hero">
     <h1>순간포착</h1>
-    <p>사진 동아리</p>
-    <p>모집 인원 10명</p>
+    <p class="sub">사진 동아리</p>
+    <p class="recruit">모집 인원 10명</p>
     <a class="apply" href="#" target="_blank" rel="noopener">지원하기</a>
     <p class="closed-note" hidden>마감되었어요</p>
     <p id="dday"></p>
@@ -34,13 +192,13 @@
     <!-- 3. 활동 사진 (회색 박스 6개) -->
     <section>
       <h2>활동 사진</h2>
-      <div>
-        <div>사진 1</div>
-        <div>사진 2</div>
-        <div>사진 3</div>
-        <div>사진 4</div>
-        <div>사진 5</div>
-        <div>사진 6</div>
+      <div class="gallery">
+        <div class="photo">사진 1</div>
+        <div class="photo">사진 2</div>
+        <div class="photo">사진 3</div>
+        <div class="photo">사진 4</div>
+        <div class="photo">사진 5</div>
+        <div class="photo">사진 6</div>
       </div>
     </section>
 
@@ -56,7 +214,7 @@
     <!-- 5. 선배 후기 -->
     <section>
       <h2>선배 후기</h2>
-      <blockquote>
+      <blockquote class="quote">
         <p>“카메라 없이 들어왔는데 지금은 전시회까지 열어요”</p>
         <footer>3학년 이지수</footer>
       </blockquote>
